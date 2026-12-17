@@ -1,14 +1,3 @@
-function yprime = lv(~, y)
-    % Lotka-Volterra eqns
-    a = 0.5471;
-    b = 0.0281;
-    r = 0.8439;
-    c = 0.0266;
-    
-    yprime = [a * y(1) - b * y(1) * y(2);
-              -r * y(2) + c * y(1) * y(2)];
-end
-
 % Initial conditions
 y0 = [30; 4];
 
@@ -26,4 +15,13 @@ xlabel('Time (years)');
 ylabel('Prey Population');
 grid on;
 
- 
+function yprime = lv(~, y)
+    % Lotka-Volterra eqns
+    a = 0.5471;
+    b = 0.0281;
+    r = 0.8439;
+    c = 0.0266;
+    
+    yprime = [a * y(1) - b * y(1) * y(2);
+              -r * y(2) + c * y(1) * y(2)];
+end
