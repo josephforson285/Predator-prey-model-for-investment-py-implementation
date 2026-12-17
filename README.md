@@ -1,13 +1,9 @@
-# Predator-prey model for investment py implementation
-A Python implementation of a 3-dimensional Lotka-Volterra model applied to stock market acquisitions which was already in matlab. Includes numerical simulations of stability and Hopf Bifurcation analysis. Developed as an undergraduate thesis project
+# Predator-Prey Model for Investment Dynamics
 
-
-
-
-# Predator-Prey for Investment Dynamics
+A Python implementation of a three-dimensional Lotka-Volterra model applied to stock market acquisitions, ported from MATLAB.
 
 ## Overview
-This repository is the codebase  from my **undergraduate final year project**. The project explores the application of biological dynamical systems to financial markets, modeling company shares as an ecosystem.
+This repository is the codebase from my **undergraduate final year project**. The project explores the application of biological dynamical systems to financial markets, modeling company shares as an ecosystem.
 
 Based on the research by **Addison, Bhatt, and Owen (2016)**, I implemented a modified three-dimensional Lotka-Volterra model where large investors act as "predators" and smaller competing companies as "prey." The study investigates how varying financial parameters (such as risk premium and price volatility) influence market stability.
 
@@ -39,21 +35,38 @@ $$
 r_1(X_1, X_2, Y) = \frac{X_1}{X_1 + a_2 X_2 + b_2 Y}, \quad r_2(X_1, X_2, Y) = \frac{X_2}{X_2 + a_1 X_1 + b_1 Y}
 $$
 
-
 The predator utilizes a "switching function" to invest in the prey species that is most abundant (profitable), creating complex non-linear dynamics.
- 
- 
 
-### 2. Hopf Bifurcation
-A numerical analysis of the conversion rate parameter ($c_2$). The diagram in code clearly shows the transition from a stable fixed point to a limit cycle (fork) at the critical value $c_2 \approx 0.228$.
+## Scripts
 
- 
-## Requirements
-* Python 3.x
-* NumPy
-* SciPy
-* Pandas
-* Matplotlib
-* Seaborn
+| Script | What it does |
+|---|---|
+| [python/stable_equilibrium.py](python/stable_equilibrium.py) | Simulates the stable case ($b_2 = 1.5$, $c_1 = 0.15$, $c_2 = 0.2$) |
+| [python/unstable_oscillation.py](python/unstable_oscillation.py) | Simulates the oscillating case ($b_2 = 3$, $c_1 = 0.1$, $c_2 = 0.23$) and saves the plot and data |
+| [python/hopf_bifurcation.py](python/hopf_bifurcation.py) | Scans $c_2$ from 0.220 to 0.235 and plots where oscillations begin |
+| [matlab/lotka_volterra.m](matlab/lotka_volterra.m) | The classic two-species model, as a starting point |
+| [matlab/predator_prey_stable.m](matlab/predator_prey_stable.m) | Stable case with a hand-written Runge-Kutta solver |
+| [matlab/predator_prey_unstable.m](matlab/predator_prey_unstable.m) | Oscillating case with `ode45` |
 
- 
+### Hopf bifurcation
+
+As the conversion rate $c_2$ rises, the system moves from a steady state to repeating cycles. The script scans for this change and marks the theoretical threshold, $c_2 \approx 0.228$.
+
+## Running it
+
+```bash
+git clone https://github.com/josephforson285/Predator-prey-model-for-investment-py-implementation.git
+cd Predator-prey-model-for-investment-py-implementation
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python python/stable_equilibrium.py
+```
+
+The bifurcation script solves the model 300 times over a long period, so it takes longer than the others. The two `predator_prey` MATLAB scripts define functions in the middle of the file, which needs MATLAB R2024a or later.
+
+## Limitations
+
+- The parameters are fixed values from the literature. The model is not fitted to real share prices.
+- The MATLAB and Python stable cases use different values of $c_1$ (0.1 and 0.15) and different starting points, so their plots will not match.
+- No saved plots are included. Run the scripts to produce them.
